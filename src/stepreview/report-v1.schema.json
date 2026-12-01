@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StepReview report v1",
+  "type": "object",
+  "required": ["schema_version", "generator", "input_sha256", "geometry", "projection"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "input_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "generator": {
+      "type": "object",
+      "required": ["stepreview", "cadquery-ocp-novtk"],
+      "properties": {"stepreview": {"type": "string"}, "cadquery-ocp-novtk": {"type": "string"}}
+    },
+    "geometry": {
+      "type": "object",
+      "required": ["min_mm", "max_mm", "size_mm", "volume_mm3", "area_mm2", "faces", "edges"],
+      "properties": {
+        "min_mm": {"$ref": "#/$defs/xyz"},
+        "max_mm": {"$ref": "#/$defs/xyz"},
+        "size_mm": {"allOf": [{"$ref": "#/$defs/xyz"}, {"items": {"exclusiveMinimum": 0}}]},
+        "volume_mm3": {"$ref": "#/$defs/positive"},
+        "area_mm2": {"$ref": "#/$defs/positive"},
+        "faces": {"$ref": "#/$defs/count"},
+        "edges": {"$ref": "#/$defs/count"}
+      }
+    },
+    "projection": {
+      "type": "object",
+      "required": ["convention", "curve_deflection_mm", "visible_paths"],
+      "properties": {
+        "convention": {"const": "third-angle"},
+        "curve_deflection_mm": {"$ref": "#/$defs/positive"},
+        "visible_paths": {
+          "type": "object",
+          "required": ["top", "front", "right"],
+          "additionalProperties": {"$ref": "#/$defs/count"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "positive": {"type": "number", "exclusiveMinimum": 0},
+    "count": {"type": "integer", "minimum": 1},
+    "xyz": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}
+  }
+}

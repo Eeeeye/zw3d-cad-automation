@@ -22,3 +22,8 @@
 *.docx binary
 *.pptx binary
 *.zip binary
+
+# Preserve the byte identity referenced by the sample report.
+*.step binary
+*.stp binary
+*.lock text eol=lf

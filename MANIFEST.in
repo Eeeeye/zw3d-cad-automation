@@ -1,0 +1,4 @@
+include ci.lock
+include examples/bracket.step examples/make_bracket.py
+include examples/expected/report.json examples/expected/drawing.svg
+include docs/operations.md

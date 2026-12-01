@@ -1,0 +1,38 @@
+{
+  "generator": {
+    "cadquery-ocp-novtk": "7.9.3.1.1",
+    "stepreview": "1.0.0"
+  },
+  "geometry": {
+    "area_mm2": 15240.477856365702,
+    "edges": 27,
+    "faces": 11,
+    "max_mm": [
+      80.0,
+      50.0,
+      36.0
+    ],
+    "min_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "size_mm": [
+      80.0,
+      50.0,
+      36.0
+    ],
+    "volume_mm3": 47431.85861835672
+  },
+  "input_sha256": "fdfbca5b779c623bf425f95798fd9f249a3c200c69df45a04259965ae88fc9f0",
+  "projection": {
+    "convention": "third-angle",
+    "curve_deflection_mm": 0.05,
+    "visible_paths": {
+      "front": 8,
+      "right": 6,
+      "top": 9
+    }
+  },
+  "schema_version": 1
+}
